@@ -513,7 +513,7 @@
     .center { text-align: center; }
 
     .carousel, .photo-stage {
-      height: 430px; position: relative; overflow: hidden; touch-action: pan-y;
+      height: 458px; position: relative; overflow: hidden; touch-action: pan-y;
     }
     .photo-stage { height: 440px; }
     .fcard, .pcard {
@@ -553,6 +553,60 @@
       font-size: 11px; color: var(--ink);
     }
     .swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,.08); }
+
+    .fcard.mangalik {
+      height: 424px; padding: 16px 14px 12px;
+      background:
+        linear-gradient(180deg, rgba(255,252,246,.55), transparent 28%),
+        #faf4ea;
+      border: 1px solid rgba(201,165,106,.55);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      box-shadow: 0 18px 40px rgba(80,30,40,.14);
+    }
+    .fcard.mangalik .om {
+      font-size: 20px; color: #c9a56a; line-height: 1; margin-bottom: 4px;
+    }
+    .fcard.mangalik .shloka {
+      font-family: "Playfair Display", serif; font-style: italic;
+      font-size: 8.5px; line-height: 1.45; color: #8a6428;
+      max-width: 92%; margin: 0 0 8px;
+    }
+    .fcard.mangalik h3 {
+      font-size: 22px; margin: 2px 0 8px; letter-spacing: .01em;
+    }
+    .fcard.mangalik .date-pill {
+      display: inline-block; padding: 4px 14px;
+      border: 1px solid rgba(201,165,106,.7); border-radius: 999px;
+      font-family: "Playfair Display", serif; font-size: 12px; color: var(--wine);
+      margin-bottom: 10px;
+    }
+    .fcard.mangalik .slots { width: 100%; padding: 0 4px; }
+    .fcard.mangalik .slot {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      padding: 6px 2px;
+      border-bottom: 1px dotted rgba(201,165,106,.55);
+      font-size: 11.5px; color: var(--wine);
+    }
+    .fcard.mangalik .slot:last-child { border-bottom: none; }
+    .fcard.mangalik .slot b {
+      font-family: "Playfair Display", serif; font-weight: 500; text-align: left;
+    }
+    .fcard.mangalik .slot span { letter-spacing: .04em; white-space: nowrap; font-weight: 500; }
+    .fcard.mangalik .baraat {
+      width: 88%; height: 22px; margin: 10px 0 8px; color: #c9a56a;
+    }
+    .fcard.mangalik .baraat svg { width: 100%; height: 100%; display: block; }
+    .fcard.mangalik .venue-k {
+      font-size: 8px; letter-spacing: .22em; text-transform: uppercase;
+      color: #c9a56a; font-weight: 600;
+    }
+    .fcard.mangalik .venue-t {
+      font-family: "Playfair Display", serif; font-size: 20px; color: var(--wine);
+      font-weight: 500; margin: 2px 0 4px;
+    }
+    .fcard.mangalik .venue-a {
+      font-size: 10px; line-height: 1.4; color: #8a6428; max-width: 94%;
+    }
     .dots { display: flex; justify-content: center; gap: 6px; margin: 4px 0 10px; }
     .dots i { width: 6px; height: 6px; border-radius: 50%; background: #d8c4bc; display: block; }
     .dots i.on { background: var(--wine); width: 16px; border-radius: 4px; }
@@ -909,6 +963,7 @@
       { title: "Haldi", when: "Fri · 15 Jan 2027", place: "At Home", dress: "Wear yellow", color: "#e2b93b", scene: "photos/scene-haldi.jpg", icon: "🌼" },
       { title: "Mehendi", when: "Sun · 17 Jan 2027", place: "At Home", dress: "Wear green", color: "#6a9a62", scene: "photos/scene-mehendi.jpg", icon: "🌿" },
       { title: "Sangeet", when: "Sun · 17 Jan 2027", place: "At Home", dress: "Indo-western", color: "linear-gradient(90deg,#9b5ea8,#e07aa5)", scene: "photos/scene-sangeet.jpg", icon: "💃" },
+      { type: "mangalik", title: "Mangalik Ceremonies" },
       { title: "Shaadi", when: "Mon · 18 Jan 2027", place: "Buddha Garden, Meerut", dress: "Festive red & gold", color: "#8a2a3c", scene: "photos/scene-pheras.jpg", icon: "🔥" }
     ];
 
@@ -1011,6 +1066,31 @@
     function buildFestivals() {
       makeCarousel(document.getElementById("festivals"), document.getElementById("festDots"), FUNCTIONS, (f) => {
         const el = document.createElement("article");
+        if (f.type === "mangalik") {
+          el.className = "fcard mangalik";
+          el.innerHTML = `
+            <div class="om">ॐ</div>
+            <p class="shloka">|| Mangalam Bhagwan Vishnu, Mangalam Garudadhwaj.<br>Mangalam Pundarikaksh, Mangalaya Tano Hari. ||</p>
+            <h3>Mangalik Ceremonies</h3>
+            <div class="date-pill">Monday, 18 January 2027</div>
+            <div class="slots">
+              <div class="slot"><b>Ghudchadi</b><span>05:00 PM</span></div>
+              <div class="slot"><b>Baraat Departure</b><span>07:00 PM</span></div>
+              <div class="slot"><b>Wedding Ceremony &amp; Dinner</b><span>08:00 PM</span></div>
+            </div>
+            <div class="baraat" aria-hidden="true">
+              <svg viewBox="0 0 220 18" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
+                <path d="M6 9H86"/>
+                <path d="M134 9H214"/>
+                <path d="M110 3.2c8 0 14 5.8 14 5.8S118 15 110 15 96 9 96 9s6-5.8 14-5.8z" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div class="venue-k">Wedding Venue</div>
+            <div class="venue-t">Buddha Garden</div>
+            <p class="venue-a">Inner Ring Road, Opposite Radha Govind Hospital,<br>Garh Road, Kali Nadi, Meerut</p>
+          `;
+          return el;
+        }
         el.className = "fcard";
         el.innerHTML = `<div class="scene" style="background-image:url('${f.scene}')"></div><div class="body"><div class="icon-bubble">${f.icon}</div><div class="when">${f.when}</div><h3>${f.title}</h3><p class="place">${f.place}</p><div class="dress"><span class="swatch" style="background:${f.color}"></span> Dress code · ${f.dress}</div></div>`;
         return el;
@@ -1180,7 +1260,7 @@
     });
 
     function preload() {
-      const urls = ["photos/roses.jpg","photos/marigolds.jpg","photos/photo1-bg.jpg", ...PHOTOS.map(p => p.src), ...FUNCTIONS.map(f => f.scene)];
+      const urls = ["photos/roses.jpg","photos/marigolds.jpg","photos/photo1-bg.jpg", ...PHOTOS.map(p => p.src), ...FUNCTIONS.map(f => f.scene).filter(Boolean)];
       return Promise.all([
         Promise.all(urls.map(u => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = u; }))),
         new Promise(res => {
