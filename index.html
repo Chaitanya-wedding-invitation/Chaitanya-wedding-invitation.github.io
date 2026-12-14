@@ -428,57 +428,114 @@
     }
     .reveal.in { opacity: 1; filter: blur(0); transform: none; }
 
-    .tassel-stage { height: 430px; position: relative; user-select: none; touch-action: none; }
-    .watermark {
-      position: absolute; inset: 40px 0 auto; text-align: center;
-      font-family: "Playfair Display", serif; font-size: 42px; color: rgba(110,31,47,.06);
-      pointer-events: none; white-space: nowrap;
+    .tassel-stage { height: 520px; position: relative; user-select: none; touch-action: none; }
+    .watermark { display: none; }
+    .gold-rod, .bottom-rod {
+      background:
+        linear-gradient(180deg, #f6e7c4 0%, #e2c484 28%, #c9a56a 52%, #a07c3e 78%, #d7b56f 100%);
     }
     .gold-rod {
-      position: absolute; left: 8%; right: 8%; top: 8px; height: 18px;
-      background: linear-gradient(180deg, #f0e0b4, #c9a56a 45%, #a8884a);
+      position: absolute; left: 7%; right: 7%; top: 10px; height: 16px;
       border-radius: 10px; z-index: 4;
-      box-shadow: 0 6px 12px rgba(160,110,40,.25), inset 0 1px 0 rgba(255,255,255,.5);
+      box-shadow:
+        0 8px 16px rgba(120,70,20,.22),
+        inset 0 1px 0 rgba(255,255,255,.7),
+        inset 0 -1px 0 rgba(120,80,20,.25);
     }
-    .gold-rod:before, .gold-rod:after {
-      content: ""; position: absolute; top: -6px; width: 22px; height: 30px;
-      background: radial-gradient(circle at 30% 30%, #f7e7c2, #c9a56a 55%, #8d6a32);
+    .gold-rod:before, .gold-rod:after,
+    .bottom-rod:before, .bottom-rod:after {
+      content: ""; position: absolute; top: 50%; width: 26px; height: 26px;
+      transform: translateY(-50%);
+      background: radial-gradient(circle at 32% 28%, #fff4d4, #e6c888 42%, #c9a56a 68%, #8d6a32);
       border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(90,50,10,.22), inset 0 1px 0 rgba(255,255,255,.65);
     }
-    .gold-rod:before { left: -8px; }
-    .gold-rod:after { right: -8px; }
+    .gold-rod:before, .bottom-rod:before { left: -11px; }
+    .gold-rod:after, .bottom-rod:after { right: -11px; }
     .scroll-sheet {
       position: absolute; left: 10%; right: 10%; top: 18px;
       height: 0; overflow: hidden;
-      background: linear-gradient(180deg, #fffaf2, #f7efe3);
-      border-left: 1.5px solid var(--gold);
-      border-right: 1.5px solid var(--gold);
+      background:
+        linear-gradient(180deg, rgba(255,252,246,.55), rgba(247,236,214,.28)),
+        linear-gradient(180deg, #fffdf8, #f8efe2);
+      border-left: 1.5px solid #d4b57a;
+      border-right: 1.5px solid #d4b57a;
+      box-shadow:
+        inset 0 0 0 1px rgba(201,165,106,.55),
+        0 18px 36px rgba(90,40,20,.12);
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-      text-align: center; padding: 14px 14px 10px;
+      text-align: center; padding: 18px 16px 16px;
     }
     .scroll-sheet.open { border-bottom: 1px solid rgba(201,165,106,.45); }
     .sc-rose {
-      position: absolute; width: 56px; height: 56px; opacity: .55;
-      background: url("photos/roses.jpg") center / cover no-repeat;
-      mix-blend-mode: multiply; pointer-events: none;
-      -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 75%);
-      mask-image: radial-gradient(circle, #000 40%, transparent 75%);
+      position: absolute; width: 78px; height: 78px; opacity: 1; z-index: 2;
+      background: url("photos/roses.jpg") center 42% / 170% no-repeat;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 8px rgba(110,31,47,.14));
+      -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 78%);
+      mask-image: radial-gradient(circle, #000 58%, transparent 78%);
     }
-    .sc-rose.a { top: 8px; left: -6px; }
-    .sc-rose.b { bottom: 8px; right: -8px; transform: scaleX(-1); }
-    .scroll-sheet .mini { width: 42px; height: 42px; margin-bottom: 6px; border-radius: 50%; overflow: hidden; border: 1px solid var(--gold); }
-    .scroll-sheet .mini img { width: 100%; height: 100%; object-fit: cover; }
-    .scroll-sheet .dow { font-size: 11px; letter-spacing: .38em; color: var(--gold); }
+    .sc-rose.a { top: 2px; left: -16px; }
+    .sc-rose.b { bottom: 6px; right: -18px; transform: scaleX(-1); }
+    .scroll-sheet .mini {
+      width: 62px; height: 62px; margin: 2px 0 8px; border-radius: 50%; overflow: hidden;
+      border: 2px solid #c9a56a;
+      box-shadow:
+        0 0 0 3px #fbf6ee,
+        0 0 0 4.5px rgba(201,165,106,.85),
+        0 8px 14px rgba(110,31,47,.2);
+      position: relative; z-index: 3;
+    }
+    .scroll-sheet .mini img { width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
+    .scroll-sheet .std {
+      font-size: 9px; letter-spacing: .42em; text-transform: uppercase;
+      color: #7a541c; font-weight: 600; margin-bottom: 4px; position: relative; z-index: 3;
+    }
+    .scroll-sheet .pair {
+      font-family: "Playfair Display", serif; font-size: 22px; color: var(--wine);
+      font-weight: 500; line-height: 1.15; position: relative; z-index: 3;
+    }
+    .scroll-sheet .pair em {
+      display: block; font-style: italic; font-size: 13px; color: #8b6420;
+      letter-spacing: .08em; margin: 1px 0;
+    }
+    .scroll-sheet .gold-rule {
+      width: 84px; height: 12px; margin: 8px 0 10px; position: relative; z-index: 3;
+    }
+    .scroll-sheet .gold-rule:before {
+      content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a56a, transparent);
+    }
+    .scroll-sheet .gold-rule:after {
+      content: "✦"; position: absolute; left: 50%; top: -2px; transform: translateX(-50%);
+      font-size: 9px; color: #c9a56a;
+    }
+    .scroll-sheet .dow {
+      font-size: 10px; letter-spacing: .42em; color: #8b6420; font-weight: 600;
+      position: relative; z-index: 3;
+    }
     .scroll-sheet .big-date {
-      font-family: "Playfair Display", serif; font-size: 64px; color: var(--wine); line-height: .9; margin: 6px 0 0;
+      font-family: "Playfair Display", serif; font-size: 62px; color: var(--wine);
+      line-height: .88; margin: 4px 0 0; font-weight: 500; position: relative; z-index: 3;
     }
-    .scroll-sheet .month { font-family: "Playfair Display", serif; font-size: 22px; color: var(--wine); }
-    .scroll-sheet .year { letter-spacing: .4em; font-size: 11px; color: var(--muted); margin: 6px 0 10px; }
-    .scroll-sheet .when { font-size: 11px; color: var(--muted); }
+    .scroll-sheet .month {
+      font-family: "Playfair Display", serif; font-size: 24px; color: var(--wine);
+      font-weight: 500; position: relative; z-index: 3;
+    }
+    .scroll-sheet .year {
+      letter-spacing: .46em; font-size: 11px; color: #8b6420; font-weight: 500;
+      margin: 6px 0 8px; position: relative; z-index: 3;
+    }
+    .scroll-sheet .place {
+      font-family: "Playfair Display", serif; font-size: 15px; color: var(--wine);
+      font-weight: 500; position: relative; z-index: 3;
+    }
+    .scroll-sheet .when { font-size: 11px; color: #6d5854; margin-top: 2px; position: relative; z-index: 3; }
     .bottom-rod {
       position: absolute; left: 10%; right: 10%; height: 16px; top: 18px; z-index: 5;
-      background: linear-gradient(180deg, #f0e0b4, #c9a56a 50%, #a8884a);
-      border-radius: 9px; box-shadow: 0 8px 14px rgba(120,70,20,.2);
+      border-radius: 9px;
+      box-shadow: 0 10px 16px rgba(120,70,20,.22), inset 0 1px 0 rgba(255,255,255,.65);
     }
     .tassel {
       position: absolute; left: 50%; width: 14px; margin-left: -7px; z-index: 6; top: 34px;
@@ -489,16 +546,17 @@
       0%,100% { rotate: -6deg; }
       50% { rotate: 7deg; }
     }
-    .tassel .cord { width: 2px; height: 38px; margin: 0 auto; background: linear-gradient(#c9a56a, #6e1f2f); }
+    .tassel .cord { width: 1.5px; height: 42px; margin: 0 auto; background: linear-gradient(#e2c484, #6e1f2f); }
     .tassel .head {
-      width: 16px; height: 16px; margin: -2px auto 0;
-      background: radial-gradient(circle at 30% 30%, #9a3344, #6e1f2f);
+      width: 18px; height: 18px; margin: -2px auto 0;
+      background: radial-gradient(circle at 32% 28%, #c45a68, #6e1f2f 62%, #4d121e);
       border-radius: 50%;
+      box-shadow: 0 3px 6px rgba(80,20,28,.28);
     }
     .tassel .fringe {
-      width: 22px; height: 34px; margin: -2px auto 0;
+      width: 24px; height: 36px; margin: -2px auto 0;
       background: repeating-linear-gradient(90deg, #6e1f2f 0 2px, transparent 2px 4px);
-      clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+      clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
     }
     .finger {
       position: absolute; left: calc(50% + 16px); top: 70px; z-index: 7;
@@ -815,11 +873,15 @@
             <i class="sc-rose a"></i>
             <i class="sc-rose b"></i>
             <div class="mini"><img src="photos/ganesh.jpg" alt="" /></div>
+            <div class="std">Save the Date</div>
+            <div class="pair">Kajal<em>weds</em>Chaitanya</div>
+            <div class="gold-rule" aria-hidden="true"></div>
             <div class="dow">MONDAY</div>
             <div class="big-date">18</div>
             <div class="month">January</div>
             <div class="year">2 0 2 7</div>
-            <div class="when">Buddha Garden · Garh Road, Meerut</div>
+            <div class="place">Buddha Garden</div>
+            <div class="when">Garh Road, Meerut</div>
           </div>
           <div class="bottom-rod" id="bottomRod"></div>
           <div class="tassel" id="tassel">
@@ -1049,7 +1111,7 @@
       const finger = document.getElementById("finger");
       const hint = document.getElementById("dragHint");
       const count = document.getElementById("countdown");
-      const max = 310;
+      const max = 390;
       let pull = 0, dragging = false, opened = false, startY = 0, startPull = 0;
 
       function apply(v) {
