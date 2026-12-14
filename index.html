@@ -90,38 +90,40 @@
       0%,100% { rotate: -2deg; }
       50% { rotate: 2.4deg; }
     }
-    .petal-layer { position: absolute; inset: 0; overflow: hidden; z-index: 8; }
-    .fall-flower, .fall-petal {
-      position: absolute; top: -52px; display: block;
+    .petal-layer { position: absolute; inset: 0; overflow: hidden; z-index: 8; perspective: 700px; }
+    .rp {
+      position: absolute; top: -40px;
+      width: var(--w, 14px); height: var(--h, 22px);
       pointer-events: none;
-      animation-name: flowerFall;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-      will-change: transform;
+      transform-style: preserve-3d;
+      animation: petalDrop var(--dur, 13s) linear var(--delay, 0s) infinite;
     }
-    .fall-flower {
-      border-radius: 50%;
-      background-size: 260% auto;
-      background-repeat: no-repeat;
-      -webkit-mask-image: radial-gradient(circle, #000 46%, transparent 76%);
-      mask-image: radial-gradient(circle, #000 46%, transparent 76%);
-      mix-blend-mode: multiply;
+    .rp i {
+      display: block; width: 100%; height: 100%;
+      background: radial-gradient(circle at 32% 24%, #fff4f6 0%, #f0bcc4 38%, #d67a88 78%, #b85a68 100%);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M10 1C16.5 7 19 14.5 10 29C1 14.5 3.5 7 10 1Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M10 1C16.5 7 19 14.5 10 29C1 14.5 3.5 7 10 1Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      animation: petalFlip 3.1s ease-in-out infinite;
+      transform-origin: 50% 40%;
       opacity: .9;
+      filter: drop-shadow(0 1px 1px rgba(110,31,47,.18));
     }
-    .fall-petal {
-      border-radius: 78% 12% 70% 18%;
-      background:
-        radial-gradient(circle at 32% 28%, #f8d6dc 0%, #e59aaa 42%, #c56b78 100%);
-      opacity: .82;
+    .rp.t2 i { background: radial-gradient(circle at 30% 22%, #fff8f2 0%, #f3c9c4 40%, #e08b90 100%); animation-duration: 3.6s; }
+    .rp.t3 i { background: radial-gradient(circle at 34% 26%, #fde6ea 0%, #e7a3ae 46%, #c45d6c 100%); animation-duration: 2.7s; }
+    .rp.t4 i { background: radial-gradient(circle at 28% 20%, #fff1e8 0%, #ecc0b4 48%, #d48a8a 100%); animation-duration: 3.3s; }
+    @keyframes petalDrop {
+      0% { transform: translate3d(0, 0, 0); }
+      28% { transform: translate3d(var(--d1, 18px), 30vh, 0); }
+      62% { transform: translate3d(var(--d2, -12px), 68vh, 0); }
+      100% { transform: translate3d(var(--drift, 24px), 112vh, 0); }
     }
-    .fall-petal.blush { background: radial-gradient(circle at 32% 28%, #f6e2c8 0%, #e8b7c0 48%, #d48a96 100%); }
-    .fall-petal.ivory { background: radial-gradient(circle at 32% 28%, #fff6ea 0%, #f0d3c4 55%, #e2b7a8 100%); }
-    @keyframes flowerFall {
-      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      100% { transform: translate3d(var(--drift, 28px), 115vh, 0) rotate(var(--spin, 220deg)); }
+    @keyframes petalFlip {
+      0%, 100% { transform: rotateX(8deg) rotateY(-12deg) rotateZ(18deg); }
+      35% { transform: rotateX(28deg) rotateY(48deg) rotateZ(-10deg); }
+      70% { transform: rotateX(-16deg) rotateY(-38deg) rotateZ(26deg); }
     }
-    @keyframes flowerPop {
-      to { transform: translate(var(--dx), var(--dy)) rotate(var(--spin, 160deg)); opacity: 0; }
+    @keyframes petalPop {
+      to { transform: translate(var(--dx), var(--dy)) rotate(var(--spin, 120deg)); opacity: 0; }
     }
 
     /* Opening stage */
@@ -933,29 +935,19 @@
     function spawnPetals(n) {
       const layer = document.getElementById("petals");
       layer.innerHTML = "";
-      const kinds = ["rose", "rose", "petal", "rose", "petal"];
       for (let i = 0; i < n; i++) {
-        const p = document.createElement("i");
-        const kind = kinds[i % kinds.length];
-        const size = kind === "petal" ? 10 + Math.random() * 12 : 18 + Math.random() * 20;
-        const drift = (Math.random() * 90 - 45).toFixed(0);
-        const spin = (90 + Math.random() * 200).toFixed(0);
-        const dur = (10 + Math.random() * 8).toFixed(1);
-        const delay = (-Math.random() * 12).toFixed(1);
-        if (kind === "petal") {
-          p.className = "fall-petal" + (Math.random() > 0.5 ? " blush" : Math.random() > 0.5 ? " ivory" : "");
-        } else {
-          p.className = "fall-flower";
-          p.style.backgroundImage = "url('photos/roses.jpg')";
-          p.style.backgroundPosition = `${(Math.random() * 80).toFixed(0)}% ${(Math.random() * 80).toFixed(0)}%`;
-        }
-        p.style.width = size + "px";
-        p.style.height = size + "px";
+        const p = document.createElement("span");
+        p.className = "rp t" + (1 + (i % 4));
+        p.innerHTML = "<i></i>";
+        const w = 11 + Math.random() * 9;
+        p.style.setProperty("--w", w.toFixed(0) + "px");
+        p.style.setProperty("--h", (w * 1.55).toFixed(0) + "px");
         p.style.left = (Math.random() * 100).toFixed(1) + "%";
-        p.style.setProperty("--drift", drift + "px");
-        p.style.setProperty("--spin", spin + "deg");
-        p.style.animationDuration = dur + "s";
-        p.style.animationDelay = delay + "s";
+        p.style.setProperty("--dur", (11 + Math.random() * 7).toFixed(1) + "s");
+        p.style.setProperty("--delay", (-Math.random() * 14).toFixed(1) + "s");
+        p.style.setProperty("--drift", (Math.random() * 70 - 35).toFixed(0) + "px");
+        p.style.setProperty("--d1", (Math.random() * 50 - 10).toFixed(0) + "px");
+        p.style.setProperty("--d2", (Math.random() * -40 + 8).toFixed(0) + "px");
         layer.appendChild(p);
       }
     }
@@ -1069,25 +1061,21 @@
 
     function burst() {
       const layer = document.getElementById("petals");
-      for (let i = 0; i < 18; i++) {
-        const p = document.createElement("i");
-        const size = 14 + Math.random() * 16;
-        const useRose = Math.random() > 0.35;
-        p.className = useRose ? "fall-flower" : "fall-petal";
-        if (useRose) {
-          p.style.backgroundImage = "url('photos/roses.jpg')";
-          p.style.backgroundPosition = `${(Math.random() * 80).toFixed(0)}% ${(Math.random() * 80).toFixed(0)}%`;
-        }
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("span");
+        const w = 12 + Math.random() * 8;
+        p.className = "rp t" + (1 + (i % 4));
+        p.innerHTML = "<i></i>";
         p.style.position = "fixed";
         p.style.left = "50%";
         p.style.top = "48%";
-        p.style.width = size + "px";
-        p.style.height = size + "px";
         p.style.zIndex = "55";
-        p.style.animation = `flowerPop ${0.9 + Math.random()}s ease-out forwards`;
-        p.style.setProperty("--dx", ((Math.random() * 2 - 1) * 160).toFixed(0) + "px");
-        p.style.setProperty("--dy", (70 + Math.random() * 220).toFixed(0) + "px");
-        p.style.setProperty("--spin", (80 + Math.random() * 180).toFixed(0) + "deg");
+        p.style.setProperty("--w", w.toFixed(0) + "px");
+        p.style.setProperty("--h", (w * 1.55).toFixed(0) + "px");
+        p.style.animation = `petalPop ${0.9 + Math.random()}s ease-out forwards`;
+        p.style.setProperty("--dx", ((Math.random() * 2 - 1) * 150).toFixed(0) + "px");
+        p.style.setProperty("--dy", (60 + Math.random() * 200).toFixed(0) + "px");
+        p.style.setProperty("--spin", (70 + Math.random() * 160).toFixed(0) + "deg");
         layer.appendChild(p);
         setTimeout(() => p.remove(), 1700);
       }
@@ -1165,7 +1153,7 @@
       stage.classList.add("opening");
       book.classList.add("opening");
       fadeMusicIn();
-      spawnPetals(18);
+      spawnPetals(16);
       setTimeout(() => {
         document.body.classList.add("is-open");
         stage.classList.add("gone");
