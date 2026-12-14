@@ -35,7 +35,12 @@
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    body.is-open { overflow: auto; overscroll-behavior-y: contain; }
+    body.is-open {
+      overflow: auto; overscroll-behavior-y: contain;
+      background:
+        linear-gradient(180deg, rgba(243,228,220,.78), rgba(250,246,241,.88)),
+        url("photos/watermark.jpg") center / cover no-repeat fixed;
+    }
     img { max-width: 100%; display: block; }
     button { font-family: inherit; cursor: pointer; }
     .serif { font-family: "Playfair Display", Georgia, serif; }
@@ -301,6 +306,14 @@
       background: var(--ivory);
       position: relative;
       overflow: hidden;
+    }
+    .shell:before {
+      content: "";
+      position: absolute; inset: 0;
+      background: url("photos/watermark.jpg") center 20% / cover no-repeat;
+      opacity: .13;
+      pointer-events: none;
+      z-index: 0;
     }
 
     /* First page: exactly one screen, never cut */
@@ -899,6 +912,7 @@
         <h2 class="sec-title reveal">Our Story</h2>
         <div class="photo-stage" id="photos"></div>
         <div class="dots" id="photoDots"></div>
+        <p class="drag-hint">Swipe for every photo</p>
       </section>
 
       <section>
@@ -979,7 +993,9 @@
       { src: "photos/photo5.jpg", cap: "Kajal" },
       { src: "photos/photo6.jpg", cap: "Chaitanya" },
       { src: "photos/photo7.jpg", cap: "Soft light, a little mehendi" },
-      { src: "photos/photo8.jpg", cap: "Ready for forever" }
+      { src: "photos/photo8.jpg", cap: "Ready for forever" },
+      { src: "photos/photo9.jpg", cap: "Time stood still" },
+      { src: "photos/photo10.jpg", cap: "Walking into the rest of it" }
     ];
 
     const song = document.getElementById("song");
