@@ -808,9 +808,9 @@
           <div class="page-preview">
             <img src="photos/ganesh.jpg" alt="" />
             <div class="tiny">Together with their families</div>
-            <b>Chaitanya</b>
-            <em>&amp;</em>
             <b>Kajal</b>
+            <em>&amp;</em>
+            <b>Chaitanya</b>
           </div>
         </div>
         <div class="cover">
@@ -852,11 +852,11 @@
           <div class="medallion"><img src="photos/ganesh.jpg" alt="" /></div>
           <div class="kicker">Together with their families</div>
           <div class="flourish"></div>
-          <div class="name" id="groomName"></div>
-          <p class="parents"><b>SON OF</b><br>Mr. Sanjay Singh &amp; Mrs. Rajni Singh</p>
-          <div class="amp">&amp;</div>
           <div class="name" id="brideName"></div>
           <p class="parents"><b>DAUGHTER OF</b><br>Mr. Anil Gupta &amp; Mrs. Anita Gupta</p>
+          <div class="amp">&amp;</div>
+          <div class="name" id="groomName"></div>
+          <p class="parents"><b>SON OF</b><br>Mr. Sanjay Singh &amp; Mrs. Rajni Singh</p>
           <div class="flourish"></div>
           <p class="invite-line">request the pleasure of your<br>company at their wedding</p>
           <div class="scroll-cue">Scroll<i></i></div>
@@ -1234,8 +1234,8 @@
       setTimeout(() => {
         document.body.classList.add("is-open");
         stage.classList.add("gone");
-        typeName(document.getElementById("groomName"), "Chaitanya");
         typeName(document.getElementById("brideName"), "Kajal");
+        typeName(document.getElementById("groomName"), "Chaitanya");
         setTimeout(() => document.getElementById("hero").classList.add("typed"), 280);
         document.querySelectorAll(".reveal").forEach(el => io.observe(el));
         pauseOffscreen();
