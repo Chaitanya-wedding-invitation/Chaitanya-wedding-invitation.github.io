@@ -179,7 +179,11 @@
       width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--gold);
       object-fit: cover; margin-bottom: 8px;
     }
-    .page-preview .tiny { font-size: 5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .page-preview .tiny {
+      font-size: 8px; letter-spacing: .14em; text-transform: uppercase;
+      color: #7a541c; font-weight: 600; margin-bottom: 8px;
+      text-shadow: 0 1px 0 rgba(255,255,255,.85);
+    }
     .page-preview b {
       font-family: "Playfair Display", serif; font-size: 18px; font-weight: 500; line-height: 1.05;
     }
@@ -321,8 +325,9 @@
     .hero.typed .scroll-cue { animation: letterIn .6s 1.1s ease forwards; }
     @keyframes ampBeat { 50% { transform: scale(1.12); } }
     .kicker {
-      font-size: 10px; letter-spacing: .32em; text-transform: uppercase;
-      color: var(--gold); font-weight: 500; margin-bottom: 14px;
+      font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+      color: #7a541c; font-weight: 600; margin-bottom: 14px;
+      text-shadow: 0 1px 0 rgba(255,255,255,.7);
     }
     .name {
       font-family: "Playfair Display", serif;
@@ -545,7 +550,7 @@
     .bloom.a { top: -40px; left: -40px; }
     .bloom.b { bottom: -46px; right: -42px; transform: scaleX(-1); animation-delay: .2s, 0s; }
     @keyframes bloomIn { from { scale: .4; opacity: 0; } to { scale: 1; opacity: .55; } }
-    .reception .kicker { color: var(--gold-light); opacity: .85; }
+    .reception .kicker { color: var(--gold-light); opacity: .85; text-shadow: none; }
     .reception h2 {
       font-family: "Playfair Display", serif; font-size: 40px; font-weight: 500;
       color: var(--gold-light); margin: 8px 0 14px;
