@@ -415,7 +415,7 @@
     }
     .reveal.in { opacity: 1; filter: blur(0); transform: none; }
 
-    .tassel-stage { height: 430px; position: relative; user-select: none; touch-action: none; }
+    .tassel-stage { height: 520px; position: relative; user-select: none; touch-action: none; }
     .watermark {
       position: absolute; inset: 40px 0 auto; text-align: center;
       font-family: "Playfair Display", serif; font-size: 42px; color: rgba(110,31,47,.06);
@@ -435,19 +435,19 @@
     .gold-rod:before { left: -8px; }
     .gold-rod:after { right: -8px; }
     .scroll-sheet {
-      position: absolute; left: 12%; right: 12%; top: 18px;
+      position: absolute; left: 10%; right: 10%; top: 18px;
       height: 0; overflow: hidden;
       background: linear-gradient(180deg, #fffaf2, #f7efe3);
       border-left: 1.5px solid var(--gold);
       border-right: 1.5px solid var(--gold);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 0 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      text-align: center; padding: 14px 14px 10px;
     }
     .scroll-sheet.open { border-bottom: 1px solid rgba(201,165,106,.45); }
     .sc-rose {
-      position: absolute; width: 72px; height: 72px;
+      position: absolute; width: 56px; height: 56px; opacity: .55;
       background: url("photos/roses.jpg") center / cover no-repeat;
-      mix-blend-mode: multiply; opacity: .85; pointer-events: none;
+      mix-blend-mode: multiply; pointer-events: none;
       -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 75%);
       mask-image: radial-gradient(circle, #000 40%, transparent 75%);
     }
@@ -513,7 +513,7 @@
     .center { text-align: center; }
 
     .carousel, .photo-stage {
-      height: 458px; position: relative; overflow: hidden; touch-action: pan-y;
+      height: 430px; position: relative; overflow: hidden; touch-action: pan-y;
     }
     .photo-stage { height: 440px; }
     .fcard, .pcard {
@@ -554,57 +554,49 @@
     }
     .swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,.08); }
 
-    .fcard.mangalik {
-      height: 424px; padding: 16px 14px 12px;
-      background:
-        linear-gradient(180deg, rgba(255,252,246,.55), transparent 28%),
-        #faf4ea;
-      border: 1px solid rgba(201,165,106,.55);
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      box-shadow: 0 18px 40px rgba(80,30,40,.14);
-    }
-    .fcard.mangalik .om {
+    .mangalik-card .om {
       font-size: 20px; color: #c9a56a; line-height: 1; margin-bottom: 4px;
     }
-    .fcard.mangalik .shloka {
+    .mangalik-card .shloka {
       font-family: "Playfair Display", serif; font-style: italic;
       font-size: 8.5px; line-height: 1.45; color: #8a6428;
-      max-width: 92%; margin: 0 0 8px;
+      max-width: 94%; margin: 0 0 8px;
     }
-    .fcard.mangalik h3 {
-      font-size: 22px; margin: 2px 0 8px; letter-spacing: .01em;
+    .mangalik-card h3 {
+      font-family: "Playfair Display", serif; font-size: 22px; color: var(--wine);
+      font-weight: 500; margin: 2px 0 8px; letter-spacing: .01em;
     }
-    .fcard.mangalik .date-pill {
+    .mangalik-card .date-pill {
       display: inline-block; padding: 4px 14px;
       border: 1px solid rgba(201,165,106,.7); border-radius: 999px;
       font-family: "Playfair Display", serif; font-size: 12px; color: var(--wine);
       margin-bottom: 10px;
     }
-    .fcard.mangalik .slots { width: 100%; padding: 0 4px; }
-    .fcard.mangalik .slot {
+    .mangalik-card .slots { width: 100%; padding: 0 4px; }
+    .mangalik-card .slot {
       display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
       padding: 6px 2px;
       border-bottom: 1px dotted rgba(201,165,106,.55);
       font-size: 11.5px; color: var(--wine);
     }
-    .fcard.mangalik .slot:last-child { border-bottom: none; }
-    .fcard.mangalik .slot b {
+    .mangalik-card .slot:last-child { border-bottom: none; }
+    .mangalik-card .slot b {
       font-family: "Playfair Display", serif; font-weight: 500; text-align: left;
     }
-    .fcard.mangalik .slot span { letter-spacing: .04em; white-space: nowrap; font-weight: 500; }
-    .fcard.mangalik .baraat {
+    .mangalik-card .slot span { letter-spacing: .04em; white-space: nowrap; font-weight: 500; }
+    .mangalik-card .baraat {
       width: 88%; height: 22px; margin: 10px 0 8px; color: #c9a56a;
     }
-    .fcard.mangalik .baraat svg { width: 100%; height: 100%; display: block; }
-    .fcard.mangalik .venue-k {
+    .mangalik-card .baraat svg { width: 100%; height: 100%; display: block; }
+    .mangalik-card .venue-k {
       font-size: 8px; letter-spacing: .22em; text-transform: uppercase;
       color: #c9a56a; font-weight: 600;
     }
-    .fcard.mangalik .venue-t {
+    .mangalik-card .venue-t {
       font-family: "Playfair Display", serif; font-size: 20px; color: var(--wine);
       font-weight: 500; margin: 2px 0 4px;
     }
-    .fcard.mangalik .venue-a {
+    .mangalik-card .venue-a {
       font-size: 10px; line-height: 1.4; color: #8a6428; max-width: 94%;
     }
     .dots { display: flex; justify-content: center; gap: 6px; margin: 4px 0 10px; }
@@ -847,20 +839,33 @@
       </section>
 
       <section>
-        <div class="sec-kicker reveal">Save the date</div>
+        <div class="sec-kicker reveal">The wedding day</div>
         <h2 class="sec-title reveal">Pull to Reveal</h2>
         <div class="tassel-stage" id="tasselStage">
-          <div class="watermark">Save the Date</div>
+          <div class="watermark">Mangalik</div>
           <div class="gold-rod"></div>
-          <div class="scroll-sheet" id="scrollSheet">
+          <div class="scroll-sheet mangalik-card" id="scrollSheet">
             <i class="sc-rose a"></i>
             <i class="sc-rose b"></i>
-            <div class="mini"><img src="photos/ganesh.jpg" alt="" /></div>
-            <div class="dow">MONDAY</div>
-            <div class="big-date">18</div>
-            <div class="month">January</div>
-            <div class="year">2 0 2 7</div>
-            <div class="when">Buddha Garden · Garh Road, Meerut</div>
+            <div class="om">ॐ</div>
+            <p class="shloka">|| Mangalam Bhagwan Vishnu, Mangalam Garudadhwaj.<br>Mangalam Pundarikaksh, Mangalaya Tano Hari. ||</p>
+            <h3>Mangalik Ceremonies</h3>
+            <div class="date-pill">Monday, 18 January 2027</div>
+            <div class="slots">
+              <div class="slot"><b>Ghudchadi</b><span>05:00 PM</span></div>
+              <div class="slot"><b>Baraat Departure</b><span>07:00 PM</span></div>
+              <div class="slot"><b>Wedding Ceremony &amp; Dinner</b><span>08:00 PM</span></div>
+            </div>
+            <div class="baraat" aria-hidden="true">
+              <svg viewBox="0 0 220 18" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
+                <path d="M6 9H86"/>
+                <path d="M134 9H214"/>
+                <path d="M110 3.2c8 0 14 5.8 14 5.8S118 15 110 15 96 9 96 9s6-5.8 14-5.8z" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div class="venue-k">Wedding Venue</div>
+            <div class="venue-t">Buddha Garden</div>
+            <p class="venue-a">Inner Ring Road, Opposite Radha Govind Hospital,<br>Garh Road, Kali Nadi, Meerut</p>
           </div>
           <div class="bottom-rod" id="bottomRod"></div>
           <div class="tassel" id="tassel">
@@ -956,14 +961,13 @@
   <audio id="song" src="song.mp3" loop preload="auto" playsinline></audio>
 
   <script>
-    const WEDDING_AT = new Date("2027-01-18T10:00:00+05:30");
+    const WEDDING_AT = new Date("2027-01-18T17:00:00+05:30");
     const ADDRESS = "Inner Ring Road, opposite Radha Govind Medical College, near Kali Naddi, Garh Road, Meerut";
 
     const FUNCTIONS = [
       { title: "Haldi", when: "Fri · 15 Jan 2027", place: "At Home", dress: "Wear yellow", color: "#e2b93b", scene: "photos/scene-haldi.jpg", icon: "🌼" },
       { title: "Mehendi", when: "Sun · 17 Jan 2027", place: "At Home", dress: "Wear green", color: "#6a9a62", scene: "photos/scene-mehendi.jpg", icon: "🌿" },
       { title: "Sangeet", when: "Sun · 17 Jan 2027", place: "At Home", dress: "Indo-western", color: "linear-gradient(90deg,#9b5ea8,#e07aa5)", scene: "photos/scene-sangeet.jpg", icon: "💃" },
-      { type: "mangalik", title: "Mangalik Ceremonies" },
       { title: "Shaadi", when: "Mon · 18 Jan 2027", place: "Buddha Garden, Meerut", dress: "Festive red & gold", color: "#8a2a3c", scene: "photos/scene-pheras.jpg", icon: "🔥" }
     ];
 
@@ -1066,31 +1070,6 @@
     function buildFestivals() {
       makeCarousel(document.getElementById("festivals"), document.getElementById("festDots"), FUNCTIONS, (f) => {
         const el = document.createElement("article");
-        if (f.type === "mangalik") {
-          el.className = "fcard mangalik";
-          el.innerHTML = `
-            <div class="om">ॐ</div>
-            <p class="shloka">|| Mangalam Bhagwan Vishnu, Mangalam Garudadhwaj.<br>Mangalam Pundarikaksh, Mangalaya Tano Hari. ||</p>
-            <h3>Mangalik Ceremonies</h3>
-            <div class="date-pill">Monday, 18 January 2027</div>
-            <div class="slots">
-              <div class="slot"><b>Ghudchadi</b><span>05:00 PM</span></div>
-              <div class="slot"><b>Baraat Departure</b><span>07:00 PM</span></div>
-              <div class="slot"><b>Wedding Ceremony &amp; Dinner</b><span>08:00 PM</span></div>
-            </div>
-            <div class="baraat" aria-hidden="true">
-              <svg viewBox="0 0 220 18" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
-                <path d="M6 9H86"/>
-                <path d="M134 9H214"/>
-                <path d="M110 3.2c8 0 14 5.8 14 5.8S118 15 110 15 96 9 96 9s6-5.8 14-5.8z" fill="currentColor" stroke="none"/>
-              </svg>
-            </div>
-            <div class="venue-k">Wedding Venue</div>
-            <div class="venue-t">Buddha Garden</div>
-            <p class="venue-a">Inner Ring Road, Opposite Radha Govind Hospital,<br>Garh Road, Kali Nadi, Meerut</p>
-          `;
-          return el;
-        }
         el.className = "fcard";
         el.innerHTML = `<div class="scene" style="background-image:url('${f.scene}')"></div><div class="body"><div class="icon-bubble">${f.icon}</div><div class="when">${f.when}</div><h3>${f.title}</h3><p class="place">${f.place}</p><div class="dress"><span class="swatch" style="background:${f.color}"></span> Dress code · ${f.dress}</div></div>`;
         return el;
@@ -1114,7 +1093,7 @@
       const finger = document.getElementById("finger");
       const hint = document.getElementById("dragHint");
       const count = document.getElementById("countdown");
-      const max = 310;
+      const max = 430;
       let pull = 0, dragging = false, opened = false, startY = 0, startPull = 0;
 
       function apply(v) {
@@ -1199,12 +1178,12 @@
       catch { showToast("Copy from the page"); }
     });
     document.getElementById("calBtn").addEventListener("click", () => {
-      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART;TZID=Asia/Kolkata:20270118T100000","DTEND;TZID=Asia/Kolkata:20270118T160000","SUMMARY:Chaitanya weds Kajal","LOCATION:Buddha Garden, Garh Road, Meerut","END:VEVENT","END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART;TZID=Asia/Kolkata:20270118T170000","DTEND;TZID=Asia/Kolkata:20270118T230000","SUMMARY:Chaitanya weds Kajal","LOCATION:Buddha Garden, Garh Road, Meerut","END:VEVENT","END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
       a.download = "chaitanya-weds-kajal.ics";
       a.click();
-      window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text=Chaitanya+weds+Kajal&dates=20270118T100000/20270118T160000&ctz=Asia/Kolkata&location=Buddha+Garden+Meerut", "_blank");
+      window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text=Chaitanya+weds+Kajal&dates=20270118T170000/20270118T230000&ctz=Asia/Kolkata&location=Buddha+Garden+Meerut", "_blank");
     });
 
     const roses = [...document.querySelectorAll(".rose")];
